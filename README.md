@@ -108,3 +108,7 @@ Results, model checkpoints, and logs are saved to the `results` directory by def
 * `top10_curve.csv`: the mean of the current top-10 scores each time it changed, together with the number of unique oracle calls so far.
 
 If `use_wandb` is enabled, per-epoch training metrics (e.g., rewards, advantages, policy loss, number of unique oracle calls, top-10 mean and top-10 AUC over oracle calls) and validation scores are logged to the W&B project set by `wandb_project` / `wandb_entity` in `config.py`.
+
+## **Acknowledgments**
+ 
+Thanks to the [GraphXForm](https://github.com/grimmlab/graphxform) repository, on which this codebase builds.
