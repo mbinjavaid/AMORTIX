@@ -109,12 +109,12 @@ class MoleculeConfig:
             "batch_size_per_worker": 1,  # Keep at one, as we only have three atoms from which we can start
             "batch_size_per_cpu_worker": 1,
 
-            "search_type": "wor",  # "beam_search" | "tasar" | "iid_mc", "wor"
-            "num_samples_per_instance": 320,  # For 'iid_mc': number of IID samples to generate per starting instance
+            "search_type": "iid_mc",  # "beam_search" | "tasar" | "iid_mc", "wor"
+            "num_samples_per_instance": 16,  # For 'iid_mc': number of IID samples to generate per starting instance
             "sampling_temperature": 1,  # For 'iid_mc': temperature for sampling. >1 is more random.
 
-            "beam_width": 32,
-            "replan_steps": 12,
+            "beam_width": 16,  # not used for iid_mc, but used by beam_search, tasar, wor
+            "replan_steps": 12,  # tasar replan steps
             "num_rounds": 1,  # if it's a tuple, then we sample as long as it takes to obtain a better trajectory, but for a minimum of first entry rounds and a maximum of second entry rounds
             "deterministic": False,  # Only use for gumbeldore_eval=True below, switches to regular beam search.
             "nucleus_top_p": 1.,
