@@ -99,7 +99,7 @@ class MoleculeConfig:
             }
         }
 
-        # Self-improvement sequence decoding
+        # Sampling parameters
         self.gumbeldore_config = {
             # Number of trajectories with the highest objective function evaluation to keep for training
             "num_trajectories_to_keep": 100,
